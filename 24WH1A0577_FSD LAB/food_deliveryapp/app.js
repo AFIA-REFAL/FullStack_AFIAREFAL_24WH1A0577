@@ -1,7 +1,9 @@
 const express = require('express');
+const path = require('node:path');
 
 const app = express();
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 const menu = [
     { id: 'paneer-bowl', name: 'Paneer Tikka Bowl', category: 'Bowls', price: 249 },
@@ -30,7 +32,7 @@ function createBill(items) {
     };
 }
 
-app.get('/', (req, res) => {
+app.get('/api', (req, res) => {
     res.json({
         message: 'Food Delivery API is running',
         endpoints: {
@@ -48,11 +50,27 @@ app.get('/menu', (req, res) => {
 
 app.post('/orders', (req, res) => {
     const requestedItems = req.body && req.body.items;
+    const requestedCustomer = req.body && req.body.customer;
 
     if (!Array.isArray(requestedItems) || requestedItems.length === 0) {
         return res.status(400).json({
             message: 'Please provide at least one menu item in items'
         });
+    }
+
+    let customer;
+    if (requestedCustomer !== undefined) {
+        const name = typeof requestedCustomer?.name === 'string' ? requestedCustomer.name.trim() : '';
+        const phone = typeof requestedCustomer?.phone === 'string' ? requestedCustomer.phone.trim() : '';
+        const address = typeof requestedCustomer?.address === 'string' ? requestedCustomer.address.trim() : '';
+
+        if (!name || !phone || !address || name.length > 80 || phone.length > 30 || address.length > 250) {
+            return res.status(400).json({
+                message: 'Customer details must include a name, phone number, and delivery address'
+            });
+        }
+
+        customer = { name, phone, address };
     }
 
     const orderItems = [];
@@ -92,6 +110,7 @@ app.post('/orders', (req, res) => {
     const orderId = String(nextOrderId++);
     const order = {
         id: orderId,
+        ...(customer ? { customer } : {}),
         items: orderItems,
         bill: createBill(orderItems),
         createdAt: new Date().toISOString()

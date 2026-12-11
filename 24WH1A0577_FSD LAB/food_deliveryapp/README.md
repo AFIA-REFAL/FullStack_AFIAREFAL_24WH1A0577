@@ -1,6 +1,6 @@
-# Food Delivery API
+# Gather & Grain Food Delivery
 
-An in-memory food ordering API built with Node.js and Express.
+A responsive food-ordering website for Gather & Grain, backed by an in-memory Express API.
 
 ## Run locally
 
@@ -11,18 +11,19 @@ npm install
 npm start
 ```
 
-The API listens on port 3003 by default. Set `PORT` to use another port. Orders are kept in memory while the server is running.
+The website opens at `http://localhost:3003`. Set `PORT` to use another port. Orders are kept in memory while the server is running.
 
 ## HTTP endpoints
 
-- `GET /` — API status and endpoint list
+- `GET /` — food ordering website
+- `GET /api` — API status and endpoint list
 - `GET /menu` — available menu items
-- `POST /orders` — place an order with `{ "items": [{ "menuItemId": "paneer-bowl", "quantity": 1 }] }`
+- `POST /orders` — place an order with `{ "customer": { "name": "...", "phone": "...", "address": "..." }, "items": [{ "menuItemId": "paneer-bowl", "quantity": 1 }] }`. Customer details are optional for API clients.
 - `GET /orders/:orderId` — retrieve an order placed during this server session
 - `GET /orders/:orderId/bill` — retrieve the itemized bill
 
-The server validates menu item IDs and quantities, and calculates tax and delivery fees from its own menu data.
+The server validates menu item IDs, quantities, and optional delivery details, and calculates tax and delivery fees from its own menu data.
 
-Run the API tests with `npm test`.
+Run the application tests with `npm test`.
 
-The original browser website remains available separately with `node server.js` on port 3000.
+The earlier demo website can still be started separately with `node server.js` on port 3000.

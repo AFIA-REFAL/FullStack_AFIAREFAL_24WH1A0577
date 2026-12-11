@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6ef">
+    <meta name="description" content="Fresh comfort food, made with care and delivered to your door.">
+    <title>Gather & Grain — Good food, good feeling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Gather and Grain home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>gather<span class="brand-amp">&</span>grain</span>
+      </a>
+      <div class="delivery-address"><span class="location-icon" aria-hidden="true">⌖</span><span>Delivering to <strong>your neighbourhood</strong></span><span class="address-chevron" aria-hidden="true">⌄</span></div>
+      <button class="header-cart" id="cart-jump" type="button" aria-label="View your basket">
+        <span class="basket-icon" aria-hidden="true">▱</span><span class="header-cart-label">Your basket</span><span class="cart-count" id="cart-count">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> GOOD FOOD, GROWN FROM GOOD THINGS</div>
+          <h1>A softer kind<br>of <em>comfort food.</em></h1>
+          <p>Colourful bowls, crisp bites and little treats. Cooked with care, delivered with love.</p>
+          <a class="hero-cta" href="#menu">Explore the menu <span aria-hidden="true">↘</span></a>
+          <div class="hero-review"><span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span><span>Loved locally, made fresh daily</span></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="A fresh green bowl with herbs">
+          <div class="art-sun"></div>
+          <div class="art-leaf leaf-a"></div><div class="art-leaf leaf-b"></div><div class="art-leaf leaf-c"></div>
+          <div class="art-plate"><span>🥗</span></div>
+          <div class="art-sticker"><span>made</span><strong>with<br>care</strong><i>✳</i></div>
+          <div class="art-caption">a little goodness<br>in every bite</div>
+        </div>
+        <div class="hero-side-note">FRESHLY PREPARED <span>✳</span> NEVER RUSHED</div>
+      </section>
+
+      <section class="promise-row" aria-label="Restaurant highlights">
+        <div class="promise"><span class="promise-icon">✳</span><span><strong>Real ingredients</strong><small>Nothing unnecessary</small></span></div>
+        <div class="promise"><span class="promise-icon">◷</span><span><strong>Made to order</strong><small>Fresh from our kitchen</small></span></div>
+        <div class="promise"><span class="promise-icon">⌖</span><span><strong>At your doorstep</strong><small>Warm, quick, easy</small></span></div>
+        <div class="promise-note">A GOOD MEAL GOES A LONG WAY</div>
+      </section>
+
+      <section class="menu-section" id="menu">
+        <div class="menu-intro">
+          <div><p class="eyebrow-text">A MENU WITH A LITTLE SOMETHING</p><h2>Find your <em>feel-good.</em></h2></div>
+          <p>Made with good things, and even better intentions.</p>
+        </div>
+        <div class="menu-toolbar">
+          <div class="category-list" id="category-list" aria-label="Filter menu by category"></div>
+          <p class="delivery-deal"><span>✳</span> Free delivery on orders over ₹499</p>
+        </div>
+        <div class="ordering-layout">
+          <section class="menu-grid" id="menu-grid" aria-label="Menu items" aria-live="polite">
+            <p class="loading-message">Gathering something good for you…</p>
+          </section>
+          <aside class="basket" id="basket" aria-label="Your basket">
+            <div class="basket-heading">
+              <div><p class="eyebrow-text">YOUR LITTLE LINE-UP</p><h3>Your basket <span id="basket-item-count"></span></h3></div>
+              <span class="basket-heading-icon" aria-hidden="true">▱</span>
+            </div>
+            <div id="basket-lines" class="basket-lines">
+              <div class="empty-basket"><span class="empty-bowl" aria-hidden="true">🥬</span><p>Your basket is taking a breather.</p><small>Add a dish to get things going.</small></div>
+            </div>
+            <div class="basket-totals" id="basket-totals" hidden>
+              <div class="bill-line"><span>Subtotal</span><strong id="subtotal"></strong></div>
+              <div class="bill-line"><span>Kitchen tax <small>5%</small></span><strong id="tax"></strong></div>
+              <div class="bill-line"><span>Delivery</span><strong id="delivery-fee"></strong></div>
+              <div class="bill-line total-line"><span>Total</span><strong id="total"></strong></div>
+              <button class="checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+              <p class="basket-footnote">A little goodness is on its way.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="/" aria-label="Gather and Grain home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>gather<span class="brand-amp">&</span>grain</span></a>
+      <div class="footer-meta">
+        <p>Slow down. Sit down. Eat something lovely.</p>
+        <span class="student-roll">Roll No: 24WH1A0577</span>
+      </div>
+      <a href="#menu">Back to the good stuff ↑</a>
+    </footer>
+
+    <dialog class="checkout-modal" id="checkout-modal" aria-labelledby="checkout-title">
+      <form id="checkout-form">
+        <button class="modal-close" id="close-modal" type="button" aria-label="Close checkout">×</button>
+        <p class="eyebrow-text">JUST A FEW LITTLE DETAILS</p>
+        <h2 id="checkout-title">Where should we <em>bring it?</em></h2>
+        <p class="modal-description">Tell us where to deliver your fresh-from-the-kitchen favourites.</p>
+        <label for="customer-name">Your name</label>
+        <input id="customer-name" name="name" autocomplete="name" maxlength="80" placeholder="How should we address you?" required>
+        <label for="customer-phone">Phone number</label>
+        <input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="So your rider can reach you" required>
+        <label for="customer-address">Delivery address</label>
+        <textarea id="customer-address" name="address" autocomplete="street-address" maxlength="250" rows="2" placeholder="Street, apartment, neighbourhood" required></textarea>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="checkout-button place-order-button" type="submit">Place my order <span id="checkout-total"></span></button>
+      </form>
+      <section class="order-success" id="order-success" hidden aria-live="polite">
+        <div class="success-mark">✓</div>
+        <p class="eyebrow-text">IT'S OFFICIALLY HAPPENING</p>
+        <h2>Something good is <em>on the way.</em></h2>
+        <p id="success-message"></p>
+        <button class="checkout-button" id="done-button" type="button">Back to the menu</button>
+      </section>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
