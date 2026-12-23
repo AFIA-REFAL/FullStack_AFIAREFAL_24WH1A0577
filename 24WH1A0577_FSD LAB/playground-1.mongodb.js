@@ -12,6 +12,8 @@ db.student.insertOne({
     age: 20
 });
 
+
+
 // CREATE: insert multiple documents.
 db.student.insertMany([
     { name: "Aisha", rollNumber: "24-578", dept: "Computer Science", age: 21 },
@@ -51,7 +53,14 @@ db.student.replaceOne(
     { rollNumber: "24-579" },
     { name: "Rahul Kumar", rollNumber: "24-579", dept: "Information Technology", age: 23 }
 );
-
+db.student.updateMany(
+    { dept: "Information Technology" },
+    { $set: { active: true } }
+);  
+db.student.updateOne(
+    { rollNumber: "24-578" },
+    { $set: { active: false } }
+);
 print("After updates:");
 db.student.find().pretty();
 
