@@ -25,6 +25,7 @@ db.student.insertMany([
 print("All students:");
 db.student.find().pretty();
 
+
 // READ: find one document.
 print("Student with rollNumber 24-577:");
 db.student.findOne({ rollNumber: "24-577" });
